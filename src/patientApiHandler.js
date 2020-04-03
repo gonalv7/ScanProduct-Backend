@@ -1,4 +1,4 @@
-function initialize(security, utils) {
+initialize = (security, utils) => {
 
   const getPatients = (request, response) => {
     if (utils.canExecuteVerb(request, response)) {
@@ -8,18 +8,7 @@ function initialize(security, utils) {
         + 'FROM public.patients p, public.users u '
         + `WHERE p.user_id = u.id AND u.auth_name = '${user}'`;
 
-      let decryptResponse = (objList) => {
-        let decryptedResponse = objList.map(security.decryptObject);
-        return decryptedResponse.sort((a, b) => {
-          if (a.last_name < b.last_name) return -1;
-          if (a.last_name > b.last_name) return 1;
-          if (a.name < b.name) return -1;
-          if (a.name > b.name) return 1;
-          return 0;
-        });
-      }
-
-      utils.executeVerb(query, response, decryptResponse);
+      utils.executeVerb(query, response);
     }
   }
 
@@ -32,17 +21,14 @@ function initialize(security, utils) {
         + 'FROM public.patients p, public.users u '
         + `WHERE p.id= ${request.params.id} AND p.user_id = u.id AND u.auth_name = '${user}'`;
 
-      let decryptResponse = (objList) => {
-        return security.decryptObject(objList[0]);
-      }
-      utils.executeVerb(query, response, decryptResponse);
+      utils.executeVerb(query, response);
     }
   }
 
   const postPatient = (request, response) => {
     if (utils.canExecuteVerb(request, response)) {
       const user = security.getLoggedUser(request);
-      let body = security.encryptObject(request.body);
+      let body = request.body;
 
       var query = 'INSERT INTO public.patients (name, last_name, birthdate, firstvisit, document, address, phone, diagnosis, mutualist, derived, notes, active, user_id) '
         + `VALUES ('${body.name}', '${body.last_name}', '${body.birthdate}', '${body.firstvisit}', '${body.document}', '${body.address}', `
@@ -59,7 +45,7 @@ function initialize(security, utils) {
   const putPatient = (request, response) => {
     if (utils.canExecuteVerb(request, response)) {
       const user = security.getLoggedUser(request);
-      let body = security.encryptObject(request.body);
+      let body = request.body;
 
       var query = `UPDATE public.patients SET name= '${body.name}', last_name= '${body.last_name}', birthdate= '${body.birthdate}',`
         + `firstvisit= '${body.firstvisit}', document= '${body.document}', address= '${body.address}', phone= '${body.phone}',`

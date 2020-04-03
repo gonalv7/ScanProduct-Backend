@@ -1,4 +1,4 @@
-function initialize(security, utils, fileStorage) {
+const initialize = (security, utils, fileStorage) => {
 
   const getDocuments = (request, response) => {
     if (utils.canExecuteVerb(request, response)) {
@@ -8,12 +8,7 @@ function initialize(security, utils, fileStorage) {
         + `patient_id = (SELECT id FROM patients WHERE id = ${request.params.patient_id} AND `
         + `user_id = (SELECT id FROM users WHERE auth_name = '${user}'))`;
 
-      let decryptResponse = (objList) => {
-        let response = objList.map(security.decryptObject);
-        return response;
-      }
-
-      utils.executeVerb(query, response, decryptResponse);
+      utils.executeVerb(query, response);
     }
   };
 
@@ -26,10 +21,9 @@ function initialize(security, utils, fileStorage) {
       document.name = request.body.name;
       document.date = request.body.date;
       document.file_url = gcs_file_url;
-      let encryDoc = security.encryptObject(document);
 
       var query = 'INSERT INTO public.documents (name, date, file_url, patient_id) '
-        + `VALUES ('${encryDoc.name}', '${encryDoc.date}', '${encryDoc.file_url}', `
+        + `VALUES ('${document.name}', '${document.date}', '${document.file_url}', `
         + `(SELECT id FROM patients WHERE id = ${request.params.patient_id} AND `
         + `user_id = (SELECT id FROM users WHERE auth_name = '${user}'))) RETURNING id`;
 

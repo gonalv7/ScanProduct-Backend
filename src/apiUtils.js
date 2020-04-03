@@ -1,5 +1,4 @@
-
-function initialize(security, database) {
+const initialize = (security, database) => {
 
   const canExecuteVerb = (request, response) => {
     let isValid = security.isIncomingUserValid(request);

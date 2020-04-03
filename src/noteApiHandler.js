@@ -1,4 +1,4 @@
-function initialize(security, utils) {
+initialize = (security, utils) => {
 
   const getNote = (request, response) => {
     if (utils.canExecuteVerb(request, response)) {
@@ -8,22 +8,14 @@ function initialize(security, utils) {
         + `patient_id = (SELECT id FROM patients WHERE id = ${request.params.patient_id} AND `
         + `user_id = (SELECT id FROM users WHERE auth_name = '${user}'))`;
 
-      let decryptResponse = (objList) => {
-        let decryptedNote = {};
-        if (objList.length > 0) {
-          decryptedNote = security.decryptObject(objList[0]);
-        }
-        return decryptedNote; 
-      }
-
-      utils.executeVerb(query, response, decryptResponse);
+      utils.executeVerb(query, response);
     }
   }
 
   const postNote = (request, response) => {
     if (utils.canExecuteVerb(request, response)) {
       const user = security.getLoggedUser(request);
-      let body = security.encryptObject(request.body);
+      let body = request.body;
 
       var query = 'INSERT INTO public.notes (content, patient_id) '
         + `VALUES ('${body.content}', `
@@ -41,7 +33,7 @@ function initialize(security, utils) {
   const putNote = (request, response) => {
     if (utils.canExecuteVerb(request, response)) {
       const user = security.getLoggedUser(request);
-      let body = security.encryptObject(request.body);
+      let body = request.body;
 
       var query = `UPDATE public.notes SET content= '${body.content}' `
         + `WHERE id= '${request.params.id}' AND patient_id = (SELECT id FROM patients WHERE id = ${request.params.patient_id} AND `
