@@ -1,7 +1,7 @@
 const express = require("express");
 let app = express();
 const bodyParser = require("body-parser");
-const path = require("path");
+// const path = require("path");
 var multer = require('multer');
 var upload = multer({});
 
@@ -29,12 +29,12 @@ function initialize(security, patientApi, documentApi, noteApi) {
   app.post(noteApi.post.route, security.checkJwt(), noteApi.post.action);
   app.put(noteApi.put.route, security.checkJwt(), noteApi.put.action);
 
-  app.get('*', function (request, response) {
-    // if (!security.isIncomingIpValid(request.ip)) {
-    //   process.exit();
-    // }
-    response.sendFile(path.join(__dirname, '../public', 'index.html'));
-  });
+  // app.get('*', function (request, response) {
+  //   // if (!security.isIncomingIpValid(request.ip)) {
+  //   //   process.exit();
+  //   // }
+  //   response.sendFile(path.join(__dirname, '../public', 'index.html'));
+  // });
 
   return app;
 }
