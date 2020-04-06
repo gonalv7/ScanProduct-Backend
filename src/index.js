@@ -1,12 +1,12 @@
 const config = require("./config");
 const securityHandler = require("./securityHandler");
 const databaseHandler = require("./databaseHandler");
-const apiHandler = require("./apiHandler");
-const apiUtils = require("./apiUtils");
-const patientApiHandler = require("./patientApiHandler");
-const documentApiHandler = require("./documentApiHandler");
-const noteApiHandler = require("./noteApiHandler");
-const fileStorageHandler = require("./fileStorageHandler");
+const apiHandler = require("./api");
+const apiUtils = require("./api/apiUtils");
+const productApiHandler = require("./api/productApiHandler");
+const establishmentApiHandler = require("./api/establishmentApiHandler");
+const valorationApiHandler = require("./api/valorationApiHandler");
+// const fileStorageHandler = require("./fileStorageHandler");
 const http = require('http');
 
 const welcomeMsg = "\n" +
@@ -25,11 +25,11 @@ const welcomeMsg = "\n" +
 let security = securityHandler.initialize(config.security);
 let database = databaseHandler.initialize(config.db);
 let utils = apiUtils.initialize(security, database);
-let fileStorage = fileStorageHandler.initialize(config.file_storage);
-let patientApi = patientApiHandler.initialize(security, utils);
-let documentApi = documentApiHandler.initialize(security, utils, fileStorage);
-let noteApi = noteApiHandler.initialize(security, utils);
-let api = apiHandler.initialize(security, patientApi, documentApi, noteApi);
+// let fileStorage = fileStorageHandler.initialize(config.file_storage);
+let productApi = productApiHandler.initialize(utils);
+let establishmentApi = establishmentApiHandler.initialize(utils);
+let valorationApi = valorationApiHandler.initialize(utils);
+let api = apiHandler.initialize(security, productApi, establishmentApi, valorationApi);
 
 http.createServer(api)
   .listen(config.port, () => {
