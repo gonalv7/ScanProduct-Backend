@@ -24,7 +24,7 @@ const welcomeMsg = "\n" +
 
 let security = securityHandler.initialize(config.security);
 let database = databaseHandler.initialize(config.db);
-let utils = apiUtils.initialize(security, database);
+let utils = apiUtils.initialize(database);
 // let fileStorage = fileStorageHandler.initialize(config.file_storage);
 let productApi = productApiHandler.initialize(utils);
 let establishmentApi = establishmentApiHandler.initialize(utils);

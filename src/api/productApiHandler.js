@@ -1,29 +1,24 @@
 initialize = (utils) => {
 
   const getProductByBarcode = (request, response) => {
-    if (utils.canExecuteVerb(request, response)) {
+    var query = 'SELECT p.id, p.name, p.main_photo '
+      + 'FROM public.product p '
+      + `WHERE p.id= ${request.params.barcode}`;
 
-      var query = 'SELECT p.id, p.name, p.main_photo '
-        + 'FROM public.product p '
-        + `WHERE p.id= ${request.params.barcode}`;
-
-      utils.executeVerb(query, response);
-    }
+    utils.executeVerb(query, response);
   };
 
   const postProduct = (request, response) => {
-    if (utils.canExecuteVerb(request, response)) {
-      let body = request.body;
+    let body = request.body;
 
-      var query = 'INSERT INTO public.product (name, main_photo, second_photo, third_photo) '
-        + `VALUES ('${body.name}', '${body.main_photo}', '${body.second_photo}', '${body.third_photo}', RETURNING id`;
+    var query = 'INSERT INTO public.product (name, main_photo, second_photo, third_photo, barcode) '
+      + `VALUES ('${body.name}', '${body.main_photo}', '${body.second_photo}', '${body.third_photo}', '${body.barcode}', RETURNING id`;
 
-      let getInsertedId = (objList) => {
-        return objList[0];
-      }
-
-      utils.executeVerb(query, response, getInsertedId);
+    let getInsertedId = (objList) => {
+      return objList[0];
     }
+
+    utils.executeVerb(query, response, getInsertedId);
   };
 
   // const postDocument = (request, response, next) => {

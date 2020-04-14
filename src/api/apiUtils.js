@@ -1,14 +1,4 @@
-const initialize = (security, database) => {
-
-  const canExecuteVerb = (request, response) => {
-    let isValid = security.isIncomingUserValid(request);
-
-    if (!isValid) {
-      response.status(401).send('Unauthorized');
-      console.log('Unauthorized access');
-    }
-    return isValid;
-  }
+const initialize = (database) => {
 
   const executeVerb = (query, response, resultFunc = undefined) => {
     database.executeQuery(query)
@@ -23,7 +13,6 @@ const initialize = (security, database) => {
   }
 
   return {
-    canExecuteVerb: canExecuteVerb,
     executeVerb: executeVerb
   }
 }
