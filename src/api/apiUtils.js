@@ -7,7 +7,7 @@ const initialize = (database) => {
         response.send(result);
       })
       .catch((errObj => {
-        console.log(`ERR: '${errObj.code}', DESC: '${errObj.err}'`);
+        console.log('---> Error executing query: ', query, ' ERROR: ', errObj);
         response.status(errObj.code).send(errObj.err);
       }))
   }

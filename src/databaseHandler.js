@@ -12,15 +12,15 @@ const initialize = (config) => {
       pool.connect(function (err, client, done) {
 
         if (err) {
-          console.error('Error connecting to pg server' + err.stack);
+          console.error('---> Error connecting to pg server' + err.stack);
           reject(err);
         }
         else {
-          console.log('Connection established with pg db server');
+          console.log('---> Connection established with pg db server');
           client.query(query, (err, res) => {
 
             if (err) {
-              console.error('Error executing query on pg db' + err.stack);
+              console.error('---> Error executing query on pg db' + err.stack);
               reject(err);
             }
             else {

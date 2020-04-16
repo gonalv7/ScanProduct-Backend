@@ -4,7 +4,7 @@ const bodyParser = require("body-parser");
 var multer = require('multer');
 var upload = multer({});
 
-function initialize(security, productApi, establishmentApi, valorationApi) {
+function initialize(security, userApi, productApi, establishmentApi, valorationApi) {
 
   app.use(bodyParser.json({ limit: '10mb', extended: true }));
   app.use(bodyParser.urlencoded({
@@ -13,6 +13,9 @@ function initialize(security, productApi, establishmentApi, valorationApi) {
   }));
 
   app.use(express.static("./public"));
+
+  app.get(userApi.getUserToken.route, userApi.getUserToken.action);
+  app.delete(userApi.deleteUserToken.route, userApi.deleteUserToken.action);
 
   app.get(productApi.getProductByBarcode.route, security.checkIfAuthenticated, productApi.getProductByBarcode.action);
   app.post(productApi.post.route, security.checkIfAuthenticated, productApi.post.action);
