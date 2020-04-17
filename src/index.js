@@ -31,7 +31,7 @@ let userApi = userApiHandler.initialize(utils, firebase);
 let productApi = productApiHandler.initialize(utils);
 let establishmentApi = establishmentApiHandler.initialize(utils);
 let valorationApi = valorationApiHandler.initialize(utils);
-let api = apiHandler.initialize(security, userApi, productApi, establishmentApi, valorationApi);
+let api = apiHandler.initialize(utils, userApi, productApi, establishmentApi, valorationApi);
 
 http.createServer(api)
   .listen(config.port, () => {

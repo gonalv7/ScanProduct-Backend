@@ -22,11 +22,37 @@ const initialize = (database) => {
         console.log('---> Error executing query: ', query, ' ERROR: ', errObj);
         reject(errObj);
       }))
-  })
+  });
+
+  const checkIfAuthenticated = (request, response, next) => {
+    const uid = 123; //request.headers.authorization
+    const token = 'aaaa'; // get from headers
+
+    const getTokenQuery = `SELECT token FROM public.user WHERE uid = '${uid}';`;
+
+    const getUserToken = (dbRetunedValues) => {
+      return dbRetunedValues[0];
+    }
+
+    executeVerbWithoutResponse(getTokenQuery, getUserToken)
+      .then((result) => {
+        if (result == token) {
+          next();
+        }
+        else {
+          console.log('--> ERROR token match failed');
+          response.status(401).send({ error: 'You are not authorized to make this request' });
+        }
+      })
+      .catch((errObj => {
+        response.status(404).send('Not found');
+      }));
+  }
 
   return {
     executeVerb: executeVerb,
-    executeVerbWithoutResponse: executeVerbWithoutResponse
+    executeVerbWithoutResponse: executeVerbWithoutResponse,
+    checkIfAuthenticated: checkIfAuthenticated
   }
 }
 
