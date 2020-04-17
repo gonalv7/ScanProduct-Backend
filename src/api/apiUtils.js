@@ -12,8 +12,21 @@ const initialize = (database) => {
       }))
   }
 
+  const executeVerbWithoutResponse = (query, resultFunc = undefined) => new Promise((resolve, reject) => {
+    database.executeQuery(query)
+      .then((data) => {
+        let result = (resultFunc !== undefined ? resultFunc(data) : data);
+        resolve(result);
+      })
+      .catch((errObj => {
+        console.log('---> Error executing query: ', query, ' ERROR: ', errObj);
+        reject(errObj);
+      }))
+  })
+
   return {
-    executeVerb: executeVerb
+    executeVerb: executeVerb,
+    executeVerbWithoutResponse: executeVerbWithoutResponse
   }
 }
 

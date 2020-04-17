@@ -1,5 +1,5 @@
 const config = require("./config");
-const securityHandler = require("./securityHandler");
+const firebaseHandler = require("./firebaseHandler");
 const databaseHandler = require("./databaseHandler");
 const apiHandler = require("./api");
 const apiUtils = require("./api/apiUtils");
@@ -23,11 +23,11 @@ const welcomeMsg = "\n" +
   "\n\n"
 
 
-let security = securityHandler.initialize(config.security);
+let firebase = firebaseHandler.initialize(config.security);
 let database = databaseHandler.initialize(config.db);
 let utils = apiUtils.initialize(database);
 // let fileStorage = fileStorageHandler.initialize(config.file_storage);
-let userApi = userApiHandler.initialize(utils);
+let userApi = userApiHandler.initialize(utils, firebase);
 let productApi = productApiHandler.initialize(utils);
 let establishmentApi = establishmentApiHandler.initialize(utils);
 let valorationApi = valorationApiHandler.initialize(utils);
