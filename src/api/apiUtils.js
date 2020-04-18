@@ -25,18 +25,17 @@ const initialize = (database) => {
   });
 
   const checkIfAuthenticated = (request, response, next) => {
-    const uid = 123; //request.headers.authorization
-    const token = 'aaaa'; // get from headers
-
+    const uid = request.headers.userid
+    const token = request.headers.authorization; // get from headers
     const getTokenQuery = `SELECT token FROM public.user WHERE uid = '${uid}';`;
-
     const getUserToken = (dbRetunedValues) => {
       return dbRetunedValues[0];
     }
 
     executeVerbWithoutResponse(getTokenQuery, getUserToken)
       .then((result) => {
-        if (result == token) {
+        console.log(result);
+        if (result.token == token) {
           next();
         }
         else {
