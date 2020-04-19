@@ -51,7 +51,7 @@ initialize = (utils, firebase) => {
       action: getUserToken
     },
     deleteUserToken: {
-      route: "/api/users/:uid",
+      route: "/api/users",
       action: deleteUserToken
     }
   }
