@@ -17,7 +17,7 @@ initialize = (utils, userApi, productApi, establishmentApi, valorationApi) => {
   app.use(express.static("./public"));
 
   app.get(userApi.getUserToken.route, userApi.getUserToken.action);
-  app.delete(userApi.deleteUserToken.route, userApi.deleteUserToken.action);
+  app.delete(userApi.deleteUserToken.route, utils.checkIfAuthenticated, userApi.deleteUserToken.action);
 
   app.get(productApi.getProductByBarcode.route, utils.checkIfAuthenticated, productApi.getProductByBarcode.action);
   app.post(productApi.post.route, utils.checkIfAuthenticated, productApi.post.action);

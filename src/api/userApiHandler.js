@@ -40,7 +40,7 @@ initialize = (utils, firebase) => {
   const deleteUserToken = (request, response) => {
     const query = 'UPDATE public.user '
       + `SET token = ' ' `
-      + `WHERE uid = ('${request.params.uid}')`;
+      + `WHERE uid = ('${request.headers.userid}')`;
 
     utils.executeVerb(query, response);
   }

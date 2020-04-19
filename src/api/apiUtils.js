@@ -26,7 +26,7 @@ const initialize = (database) => {
 
   const checkIfAuthenticated = (request, response, next) => {
     const uid = request.headers.userid
-    const token = request.headers.authorization; // get from headers
+    const token = request.headers.authorization;
     const getTokenQuery = `SELECT token FROM public.user WHERE uid = '${uid}';`;
     const getUserToken = (dbRetunedValues) => {
       return dbRetunedValues[0];
@@ -34,8 +34,8 @@ const initialize = (database) => {
 
     executeVerbWithoutResponse(getTokenQuery, getUserToken)
       .then((result) => {
-        console.log(result);
         if (result.token == token) {
+          console.log('Token verified');
           next();
         }
         else {
@@ -44,7 +44,7 @@ const initialize = (database) => {
         }
       })
       .catch((errObj => {
-        response.status(404).send('Not found');
+        response.status(400).send({ error: 'bad request' });
       }));
   }
 
