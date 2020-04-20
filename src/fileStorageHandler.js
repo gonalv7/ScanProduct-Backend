@@ -8,8 +8,8 @@ const initialize = (config) => {
     api_secret: config.api_secret 
   });
 
-  const uploadImage = (file) => new Promise((resolve, reject) => {
-    cloudinary.uploader.upload("my_image.jpg", (error, result) => {
+  const uploadBase64Image = (fileString) => new Promise((resolve, reject) => {
+    cloudinary.uploader.upload(fileString, (error, result) => {
       if (error) {
         reject(error);
       }
@@ -18,7 +18,7 @@ const initialize = (config) => {
   });
 
   return {
-    uploadImage: uploadImage
+    uploadBase64Image: uploadBase64Image
   }
 }
 

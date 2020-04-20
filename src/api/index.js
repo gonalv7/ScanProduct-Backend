@@ -1,13 +1,9 @@
 const express = require("express");
 let app = express();
 const bodyParser = require("body-parser");
-var multer = require('multer');
-var upload = multer({});
 
 initialize = (utils, userApi, productApi, establishmentApi, valorationApi) => {
-
   
-
   app.use(bodyParser.json({ limit: '10mb', extended: true }));
   app.use(bodyParser.urlencoded({
     limit: '10mb',

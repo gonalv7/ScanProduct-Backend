@@ -1,4 +1,4 @@
-initialize = (utils) => {
+initialize = (utils, fileStorage) => {
 
   const getProductByBarcode = (request, response) => {
     var query = 'SELECT p.id, p.name, p.main_photo '
@@ -12,39 +12,26 @@ initialize = (utils) => {
     let body = request.body;
 
     var query = 'INSERT INTO public.product (name, main_photo, second_photo, third_photo, barcode) '
-      + `VALUES ('${body.name}', '${body.main_photo}', '${body.second_photo}', '${body.third_photo}', '${body.barcode}', RETURNING id`;
+    + `VALUES ('${body.name}', '${body.main_photo}', '${body.second_photo}', '${body.third_photo}', '${body.barcode}', RETURNING id`;
 
     let getInsertedId = (objList) => {
       return objList[0];
     }
 
-    utils.executeVerb(query, response, getInsertedId);
+    let firstImageUpload = fileStorage.uploadBase64Image(body.main_photo);
+    let secondImageUpload = fileStorage.uploadBase64Image(body.second_photo);
+    let thirdImageUpload = fileStorage.uploadBase64Image(body.third_photo);
+
+    Promise.all([firstImageUpload, secondImageUpload, thirdImageUpload])
+      .then(values => { 
+        console.log(values);
+        utils.executeVerb(query, response, getInsertedId);
+      })
+      .catch(error => { 
+        console.log(error);
+        response.status(400).send({ error: 'Bad request' });
+      })
   };
-
-  // const postDocument = (request, response, next) => {
-  //   if (utils.canExecuteVerb(request, response)) {
-  //     const user = security.getLoggedUser(request);
-  //     let document = {};
-  //     const gcs_file_url = fileStorage.uploadDocument(request, next);
-
-  //     document.name = request.body.name;
-  //     document.date = request.body.date;
-  //     document.file_url = gcs_file_url;
-
-  //     var query = 'INSERT INTO public.documents (name, date, file_url, patient_id) '
-  //       + `VALUES ('${document.name}', '${document.date}', '${document.file_url}', `
-  //       + `(SELECT id FROM patients WHERE id = ${request.params.patient_id} AND `
-  //       + `user_id = (SELECT id FROM users WHERE auth_name = '${user}'))) RETURNING id`;
-
-  //     let getInsertedId = (objList) => {
-  //       let response = objList[0];
-  //       response.file_url = gcs_file_url;
-  //       return response;
-  //     }
-
-  //     utils.executeVerb(query, response, getInsertedId);
-  //   }
-  // };
 
   return productApi = {
     getProductByBarcode: {

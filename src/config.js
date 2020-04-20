@@ -5,12 +5,12 @@ const dotenv = require("dotenv");
 dotenv.config();
 
 // capture the environment variables from .env file
-const { PORT,
+const { 
+  PORT,
   URL,
-  // VALID_INCOMING_USERS,
-  // DEFAULT_BUCKET_NAME,
-  // GOOGLE_CLOUD_PROJECT_ID,
-  // GOOGLE_CLOUD_KEYFILE,
+  CLOUD_NAME,
+  API_KEY,
+  API_SECRET,
   DATABASE_URL,
   FIREBASE_CREDENTIAL_PATH
 } = process.env;
@@ -18,9 +18,9 @@ const { PORT,
 assert(PORT, "PORT configuration is required.");
 assert(URL, "URL configuration is required.");
 assert(FIREBASE_CREDENTIAL_PATH, "FIREBASE_CREDENTIAL_PATH required.");
-// assert(DEFAULT_BUCKET_NAME, "DEFAULT_BUCKET_NAME configuration is required.");
-// assert(GOOGLE_CLOUD_PROJECT_ID, "GOOGLE_CLOUD_PROJECT_ID configuration is required.");
-// assert(GOOGLE_CLOUD_KEYFILE, "GOOGLE_CLOUD_KEYFILE configuration is required.");
+assert(CLOUD_NAME, "CLOUD_NAME configuration is required.");
+assert(API_KEY, "API_KEY configuration is required.");
+assert(API_SECRET, "API_SECRET configuration is required.");
 
 module.exports = {
   port: PORT,
@@ -31,9 +31,9 @@ module.exports = {
   security: {
     firebase_credential_path: FIREBASE_CREDENTIAL_PATH
   },
-  // file_storage: {
-  //   default_bucket_name: DEFAULT_BUCKET_NAME,
-  //   google_cloud_project_id: GOOGLE_CLOUD_PROJECT_ID,
-  //   google_cloud_keyfile: GOOGLE_CLOUD_KEYFILE
-  // }
+  file_storage: {
+    cloud_name: CLOUD_NAME,
+    api_key: API_KEY,
+    api_secret: API_SECRET
+  }
 };
