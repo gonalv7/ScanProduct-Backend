@@ -3,16 +3,15 @@ initialize = (utils, fileStorage) => {
   const getProductByBarcode = (request, response) => {
     var query = 'SELECT p.id, p.name, p.main_photo '
       + 'FROM public.product p '
-      + `WHERE p.id= ${request.params.barcode}`;
+      + `WHERE p.barcode= ${request.params.barcode}::text`;
 
     utils.executeVerb(query, response);
   };
 
   const postProduct = (request, response) => {
     let body = request.body;
-
-    var query = 'INSERT INTO public.product (name, main_photo, second_photo, third_photo, barcode) '
-    + `VALUES ('${body.name}', '${body.main_photo}', '${body.second_photo}', '${body.third_photo}', '${body.barcode}', RETURNING id`;
+    console.log(JSON.stringify(body.barcode));
+    
 
     let getInsertedId = (objList) => {
       return objList[0];
@@ -24,7 +23,8 @@ initialize = (utils, fileStorage) => {
 
     Promise.all([firstImageUpload, secondImageUpload, thirdImageUpload])
       .then(values => { 
-        console.log(values);
+        var query = 'INSERT INTO public.product (name, main_photo, second_photo, third_photo, barcode) '
+        + `VALUES ('${body.name}', '${values[0].url}', '${values[1].url}', '${values[2].url}', '${body.barcode}') RETURNING id`;
         utils.executeVerb(query, response, getInsertedId);
       })
       .catch(error => { 
