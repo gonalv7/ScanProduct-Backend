@@ -24,7 +24,7 @@ initialize = (utils, fileStorage) => {
     Promise.all([firstImageUpload, secondImageUpload, thirdImageUpload])
       .then(values => { 
         var query = 'INSERT INTO public.product (name, main_photo, second_photo, third_photo, barcode) '
-        + `VALUES ('${body.name}', '${values[0].url}', '${values[1].url}', '${values[2].url}', '${body.barcode}') RETURNING id`;
+        + `VALUES ('${body.name}', '${values[0].url}', '${values[1].url}', '${values[2].url}', '${body.barcode}') RETURNING id, main_photo`;
         utils.executeVerb(query, response, getInsertedId);
       })
       .catch(error => { 
