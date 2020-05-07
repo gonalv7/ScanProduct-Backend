@@ -3,14 +3,29 @@ initialize = (utils) => {
   const postEstablishment = (request, response) => {
     let body = request.body;
     
-    var query = 'INSERT INTO public.establishment (name) '
-      + `VALUES ('${body.name}') RETURNING id`;
+    var query = 'SELECT id ' 
+              + 'FROM public.establishment ' 
+              + `WHERE name = '${body.name}'`;
 
     let getInsertedId = (objList) => {
       return objList[0];
     }
 
-    utils.executeVerb(query, response, getInsertedId);
+    utils.executeVerbWithoutResponse(query, getInsertedId)
+      .then((result) => {
+        if (!result) {
+          var insertQuery = 'INSERT INTO public.establishment (name) '
+                          + `VALUES ('${body.name}') RETURNING id`;
+
+          utils.executeVerb(insertQuery, response, getInsertedId);
+        }
+        else {
+          response.send(result);
+        }
+      })
+      .catch((errObj => {
+        response.status(errObj.code).send(errObj.err);
+      }));
   }
 
   return establishmentApi = {
