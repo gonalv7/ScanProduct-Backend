@@ -5,7 +5,7 @@ initialize = (utils) => {
     
     var query = 'SELECT id ' 
               + 'FROM public.establishment ' 
-              + `WHERE name = '${body.name}'`;
+              + `WHERE TRIM(UPPER(name)) = '${body.name.trim().toUpperCase()}'`;
 
     let getInsertedId = (objList) => {
       return objList[0];
