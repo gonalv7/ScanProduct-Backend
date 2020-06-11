@@ -16,10 +16,12 @@ initialize = (utils, fileStorage) => {
     let getInsertedId = (objList) => {
       return objList[0];
     }
-
-    let firstImageUpload = fileStorage.uploadBase64Image(body.main_photo);
-    let secondImageUpload = fileStorage.uploadBase64Image(body.second_photo);
-    let thirdImageUpload = fileStorage.uploadBase64Image(body.third_photo);
+    let firstImageName = body.barcode+"_front";
+    let secondImageName = body.barcode+"_ingr";
+    let thirdImageName = body.barcode+"_table";
+    let firstImageUpload = fileStorage.uploadBase64Image(body.main_photo,firstImageName);
+    let secondImageUpload = fileStorage.uploadBase64Image(body.second_photo,secondImageName);
+    let thirdImageUpload = fileStorage.uploadBase64Image(body.third_photo,thirdImageName);
 
     Promise.all([firstImageUpload, secondImageUpload, thirdImageUpload])
       .then(values => { 
