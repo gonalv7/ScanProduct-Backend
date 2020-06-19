@@ -3,7 +3,7 @@ initialize = (utils, fileStorage) => {
   const getProductByBarcode = (request, response) => {
     var query = 'SELECT p.id, p.name, p.main_photo '
       + 'FROM public.product p '
-      + `WHERE p.barcode= ${request.params.barcode}::text`;
+      + `WHERE p.barcode= '${request.params.barcode}'::text`;
 
     utils.executeVerb(query, response);
   };
