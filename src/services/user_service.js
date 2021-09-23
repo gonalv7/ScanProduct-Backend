@@ -1,8 +1,9 @@
 const User = require('../../database/models').user;
+const RandomToken = require('rand-token');
 
-exports.createUser = async (userData) => {
+const getUserByUId =  async (uid) => {
   try {
-    const user = await User.create(userData);
+    const user = await User.findOne({ where: { uid: uid } });
 
     return user;
   } catch (error) {
@@ -10,11 +11,46 @@ exports.createUser = async (userData) => {
   }
 };
 
-exports.getUser = async (uid) => {
+exports.isUserTokenValid = async (uid, tokenToCheck) => {
   try {
-    const user = await User.findOne({ where: { uid: uid } });
+    const { token } = await getUserByUId(uid);
+
+    return tokenToCheck == token;
+  } catch (error) {
+    throw new Error(error);
+  }
+};
+
+exports.clearUserTokenByUId = async (uid) => {
+  try {
+    const user = await getUserByUId(uid);
+    user.token = '';
+    await user.save();
 
     return user;
+  } catch (error) {
+    throw new Error(error);
+  }
+};
+
+exports.generateUserTokenByUId = async (uid) => {
+  try {
+    const token = RandomToken.generate(16);
+
+    const [user, created] = await User.findOrCreate({
+      where: { uid: uid },
+      defaults: {
+        uid: uid,
+        token: token
+      }
+    });
+
+    if (!created) {
+      user.token = token;
+      await user.save();
+    }
+
+    return token;
   } catch (error) {
     throw new Error(error);
   }

@@ -1,14 +1,18 @@
-const config = require("./config");
-const firebaseHandler = require("./firebaseHandler");
-const databaseHandler = require("./databaseHandler");
-const apiHandler = require("./api");
-const apiUtils = require("./api/apiUtils");
-const userApiHandler = require("./api/userApiHandler");
-const productApiHandler = require("./api/productApiHandler");
-const establishmentApiHandler = require("./api/establishmentApiHandler");
-const valorationApiHandler = require("./api/valorationApiHandler");
-const fileStorageHandler = require("./fileStorageHandler");
 const http = require('http');
+const sequelize = require('../database/models/index').sequelize;
+const express = require("express");
+let app = express();
+const bodyParser = require("body-parser");
+const cors = require('cors');
+
+const Config = require("./config");
+const SecurityHandler = require('./security_handler');
+const FirebaseHandler = require('./firebase_handler');
+const UserRoutes = require('./routes/user_routes');
+const ProductRoutes = require('./routes/product_routes');
+const EstablishmentRoutes = require('./routes/establishment_routes');
+const ValorationRoutes = require('./routes/valoration_routes');
+
 
 const welcomeMsg = "\n" +
   "\n* * * * * * * * * * * * * * * * * * * * * * * * *" +
@@ -22,18 +26,36 @@ const welcomeMsg = "\n" +
   "\n* * * * * * * * * * * * * * * * * * * * * * * * *" +
   "\n\n"
 
+const corsOptions = {
+  methods: 'GET,PUT,POST,DELETE,OPTIONS',
+  origin: '*',
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  exposedHeaders: ['Content-Type', 'Authorization']
+};
+app.use(cors(corsOptions));
 
-let firebase = firebaseHandler.initialize(config.security);
-let database = databaseHandler.initialize(config.db);
-let utils = apiUtils.initialize(database);
-let fileStorage = fileStorageHandler.initialize(config.file_storage);
-let userApi = userApiHandler.initialize(utils, firebase);
-let productApi = productApiHandler.initialize(utils, fileStorage);
-let establishmentApi = establishmentApiHandler.initialize(utils);
-let valorationApi = valorationApiHandler.initialize(utils);
-let api = apiHandler.initialize(utils, userApi, productApi, establishmentApi, valorationApi);
+app.use(bodyParser.json({ limit: '10mb', extended: true }));
+app.use(bodyParser.urlencoded({
+  limit: '10mb',
+  extended: true
+}));
 
-http.createServer(api)
-  .listen(config.port, () => {
-    console.log(welcomeMsg);
+app.use(express.static("./public"));
+app.use('/api/users', SecurityHandler.checkIfAuthenticated, UserRoutes);
+app.use('/api/products', SecurityHandler.checkIfAuthenticated, ProductRoutes);
+app.use('/api/establishments', SecurityHandler.checkIfAuthenticated, EstablishmentRoutes);
+app.use('/api/valorations', SecurityHandler.checkIfAuthenticated, ValorationRoutes);
+
+FirebaseHandler.initialize();
+
+sequelize
+  .authenticate()
+  .then(() => {
+    console.log('Database connection has been established successfully.');
+    http.createServer(app).listen(Config.port, () => {
+      console.log(welcomeMsg);
+    });
+  })
+  .catch((err) => {
+    console.error('Unable to connect to the database:', err);
   });
