@@ -16,7 +16,7 @@ exports.createEstablishment = async (req, res) => {
 
 exports.getEstablishmentByName = async (req, res) => {
   const { name } = req.params;
-  
+
   try {
     const establishment = await EstablishmentService.getEstablishmentByName(
       name
@@ -27,4 +27,3 @@ exports.getEstablishmentByName = async (req, res) => {
     return res.status(500).json({ error: error.message });
   }
 };
-

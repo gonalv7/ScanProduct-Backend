@@ -1,12 +1,22 @@
 const UserService = require('./services/user_service');
 
 exports.checkIfAuthenticated = async (req, res, next) => {
-    const uid = req.headers.userid
+  try {
+    const uid = req.headers.userid;
     const headerToken = req.headers.authorization;
-    const isAuthenticated = await UserService.isUserTokenValid(uid, headerToken);
+    const isAuthenticated = await UserService.isUserTokenValid(
+      uid,
+      headerToken
+    );
+
     if (isAuthenticated) {
-        next();
+      next();
     } else {
-        res.status(401).send({ error: 'You are not authorized to make this request' });
+      res
+        .status(401)
+        .send({ error: 'You are not authorized to make this request' });
     }
-}
+  } catch (err) {
+    res.status(400).send({ error: '-' + err });
+  }
+};

@@ -43,7 +43,6 @@ class valoration extends Sequelize.Model {
           allowNull: true
         },
         product_id: {
-          autoIncrement: true,
           type: DataTypes.BIGINT,
           allowNull: false,
           references: {
@@ -52,7 +51,6 @@ class valoration extends Sequelize.Model {
           }
         },
         establishment_id: {
-          autoIncrement: true,
           type: DataTypes.BIGINT,
           allowNull: false,
           references: {

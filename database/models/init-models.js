@@ -10,8 +10,14 @@ function initModels(sequelize) {
   const user = _user(sequelize, DataTypes);
   const valoration = _valoration(sequelize, DataTypes);
 
-  valoration.belongsTo(establishment, { as: 'establishment', foreignKey: 'establishment_id' });
-  establishment.hasMany(valoration, { as: 'valorations', foreignKey: 'establishment_id' });
+  valoration.belongsTo(establishment, {
+    as: 'establishment',
+    foreignKey: 'establishment_id'
+  });
+  establishment.hasMany(valoration, {
+    as: 'valorations',
+    foreignKey: 'establishment_id'
+  });
   valoration.belongsTo(product, { as: 'product', foreignKey: 'product_id' });
   product.hasMany(valoration, { as: 'valorations', foreignKey: 'product_id' });
 
