@@ -8,6 +8,7 @@ const cors = require('cors');
 const Config = require('./config');
 const SecurityHandler = require('./security_handler');
 const FirebaseHandler = require('./firebase_handler');
+const FileStorageHandler = require('./file_storage_handler');
 const UserRoutes = require('./routes/user_routes');
 const ProductRoutes = require('./routes/product_routes');
 const EstablishmentRoutes = require('./routes/establishment_routes');
@@ -57,6 +58,7 @@ app.use(
 );
 
 FirebaseHandler.initialize();
+FileStorageHandler.initialize();
 
 sequelize
   .authenticate()
