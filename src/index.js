@@ -44,7 +44,7 @@ app.use(
 );
 
 app.use(express.static('./public'));
-app.use('/api/users', SecurityHandler.checkIfAuthenticated, UserRoutes);
+app.use('/api/users', /*SecurityHandler.checkIfAuthenticated*/ UserRoutes);
 app.use('/api/products', SecurityHandler.checkIfAuthenticated, ProductRoutes);
 app.use(
   '/api/establishments',
