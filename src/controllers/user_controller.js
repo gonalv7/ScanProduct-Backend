@@ -18,7 +18,7 @@ exports.generateUserTokenByUId = async (req, res) => {
     const { uid } = req.params;
     const userToken = await UserService.generateUserTokenByUId(uid);
 
-    return res.status(201).json(userToken);
+    return res.status(201).json({token: userToken});
   } catch (error) {
     return res.status(500).json({ error: error.message });
   }
