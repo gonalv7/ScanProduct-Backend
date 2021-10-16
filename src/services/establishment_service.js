@@ -19,8 +19,6 @@ exports.getEstablishmentByName = async (name) => {
       where: { name: name }
     });
 
-    console.log(establishment, name);
-
     return establishment;
   } catch (error) {
     throw new Error(error);
