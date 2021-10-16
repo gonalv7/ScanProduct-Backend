@@ -2,8 +2,9 @@ const UserService = require('./services/user_service');
 
 exports.checkIfAuthenticated = async (req, res, next) => {
   try {
-    const uid = req.headers.userid;
-    const headerToken = req.headers.authorization.split('Bearer ')[1];
+    const { uid, authorization } = req.headers;
+
+    const headerToken = authorization.split('Bearer ')[1];
     const isAuthenticated = await UserService.isUserTokenValid(
       uid,
       headerToken

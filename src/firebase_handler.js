@@ -10,17 +10,17 @@ exports.initialize = () =>
   });
 
 exports.checkAuthenticatedFirebase = async (request) => {
+  const { authorization } = request.headers;
+  
   try {
-    if (
-      request.headers.authorization &&
-      request.headers.authorization.split(' ')[0] === 'Bearer'
-    ) {
-      request.authToken = request.headers.authorization.split(' ')[1];
+    if (authorization && authorization.split(' ')[0] === 'Bearer') {
+      request.authToken = authorization.split(' ')[1];
     } else {
       request.authToken = null;
     }
 
     const { authToken } = request;
+
     await FirebaseAdmin.auth().verifyIdToken(authToken);
   } catch (error) {
     console.error(error);
@@ -31,7 +31,9 @@ exports.checkAuthenticatedFirebase = async (request) => {
 exports.getAuthenticatedEmail = async (request) => {
   try {
     const { uid } = request.headers;
+
     const userInfo = await FirebaseAdmin.auth().getUser(uid);
+
     return userInfo.email;
   } catch (error) {
     console.error(error);

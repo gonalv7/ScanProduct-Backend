@@ -14,18 +14,7 @@ const ProductRoutes = require('./routes/product_routes');
 const EstablishmentRoutes = require('./routes/establishment_routes');
 const ValorationRoutes = require('./routes/valoration_routes');
 
-const welcomeMsg =
-  '\n' +
-  '\n* * * * * * * * * * * * * * * * * * * * * * * * *' +
-  '\n* * * * * * * * * * * * * * * * * * * * * * * * *' +
-  '\n* *                                           * *' +
-  '\n* *          -----------------------          * *' +
-  '\n* *          --SERVER NOW RUNNING--           * *' +
-  '\n* *          -----------------------          * *' +
-  '\n* *                                           * *' +
-  '\n* * * * * * * * * * * * * * * * * * * * * * * * *' +
-  '\n* * * * * * * * * * * * * * * * * * * * * * * * *' +
-  '\n\n';
+const welcomeMsg = `Server running on port ${Config.port}`;
 
 const corsOptions = {
   methods: 'GET,PUT,POST,DELETE,OPTIONS',
@@ -44,7 +33,7 @@ app.use(
 );
 
 app.use(express.static('./public'));
-app.use('/api/users', /*SecurityHandler.checkIfAuthenticated*/ UserRoutes);
+app.use('/api/users', UserRoutes);
 app.use('/api/products', SecurityHandler.checkIfAuthenticated, ProductRoutes);
 app.use(
   '/api/establishments',
