@@ -14,11 +14,16 @@ exports.createProduct = async (req, res) => {
 
 exports.getProductByBarcode = async (req, res) => {
   const { barcode } = req.params;
+  let statusCode = 404;
 
   try {
     const product = await ProductService.getProductByBarcode(barcode);
+    
+    if (product) {
+      statusCode = 200;
+    }
 
-    return res.status(200).json(product);
+    return res.status(statusCode).json(product);
   } catch (error) {
     return res.status(500).json({ error: error.message });
   }

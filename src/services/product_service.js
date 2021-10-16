@@ -2,22 +2,25 @@ const Product = require('../../database/models').product;
 const FileStorage = require('../file_storage_handler');
 
 exports.createProduct = async (productData) => {
+  const { barcode } = productData;
   try {
-    let product = await getProductByBarcode(productData.barcode);
+    let product = await getProductByBarcode(barcode);
 
     if (!product) {
+      const { main_photo, second_photo, third_photo } = productData;
+
       const createProduct = Product.create(productData);
       const firstImageUpload = FileStorage.uploadBase64Image(
-        productData.main_photo,
-        body.barcode + '_front'
+        main_photo,
+        `${barcode}_front`
       );
       const secondImageUpload = FileStorage.uploadBase64Image(
-        productData.second_photo,
-        body.barcode + '_ingr'
+        second_photo,
+        `${barcode}_ingr`
       );
       const thirdImageUpload = FileStorage.uploadBase64Image(
-        productData.third_photo,
-        body.barcode + '_table'
+        third_photo,
+        `${barcode}_table`
       );
 
       const result = await Promise.all([
