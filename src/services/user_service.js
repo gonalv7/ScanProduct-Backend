@@ -1,7 +1,7 @@
 const User = require('../../database/models').user;
 const RandomToken = require('rand-token');
 
-const getUserByUId =  async (uid) => {
+const getUserByUId = async (uid) => {
   try {
     const user = await User.findOne({ where: { uid: uid } });
 
@@ -21,7 +21,7 @@ exports.isUserTokenValid = async (uid, tokenToCheck) => {
   }
 };
 
-exports.clearUserTokenByUId = async (uid) => {
+exports.clearUserToken = async (uid) => {
   try {
     const user = await getUserByUId(uid);
     user.token = '';
@@ -33,7 +33,7 @@ exports.clearUserTokenByUId = async (uid) => {
   }
 };
 
-exports.generateUserTokenByUId = async (uid) => {
+exports.generateUserToken = async (uid, email) => {
   try {
     const token = RandomToken.generate(16);
 
@@ -41,6 +41,7 @@ exports.generateUserTokenByUId = async (uid) => {
       where: { uid: uid },
       defaults: {
         uid: uid,
+        email: email,
         token: token
       }
     });

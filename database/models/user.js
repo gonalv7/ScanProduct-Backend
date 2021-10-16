@@ -16,6 +16,10 @@ class user extends Sequelize.Model {
         token: {
           type: DataTypes.TEXT,
           allowNull: true
+        },
+        email: {
+          type: DataTypes.TEXT,
+          allowNull: true
         }
       },
       {

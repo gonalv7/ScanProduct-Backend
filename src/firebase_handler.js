@@ -27,3 +27,14 @@ exports.checkAuthenticatedFirebase = async (request) => {
     throw new Error('You are not authorized to make this request');
   }
 };
+
+exports.getAuthenticatedEmail = async (request) => {
+  try {
+    const { uid } = request.headers;
+    const userInfo = await FirebaseAdmin.auth().getUser(uid);
+    return userInfo.email;
+  } catch (error) {
+    console.error(error);
+    throw new Error('No email matches for the uid');
+  }
+};
