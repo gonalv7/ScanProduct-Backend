@@ -6,7 +6,7 @@ exports.createProduct = async (req, res) => {
   try {
     const product = await ProductService.createProduct(newProduct);
 
-    return res.status(201).json({ product });
+    return res.status(201).json(product);
   } catch (error) {
     return res.status(500).json({ message: error.toString() });
   }
@@ -18,7 +18,7 @@ exports.getProductByBarcode = async (req, res) => {
 
   try {
     const product = await ProductService.getProductByBarcode(barcode);
-    
+
     if (product) {
       statusCode = 200;
     }

@@ -10,7 +10,9 @@ exports.initialize = () =>
 
 exports.uploadBase64Image = async (fileString, fileName) => {
   try {
-    await Cloudinary.uploader.upload(fileString, { public_id: fileName });
+    return await Cloudinary.uploader.upload(fileString, {
+      public_id: fileName
+    });
   } catch (error) {
     throw new Error('Error uploading file: ' + error);
   }

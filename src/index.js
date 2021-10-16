@@ -14,8 +14,6 @@ const ProductRoutes = require('./routes/product_routes');
 const EstablishmentRoutes = require('./routes/establishment_routes');
 const ValorationRoutes = require('./routes/valoration_routes');
 
-const welcomeMsg = `Server running on port ${Config.port}`;
-
 const corsOptions = {
   methods: 'GET,PUT,POST,DELETE,OPTIONS',
   origin: '*',
@@ -34,7 +32,7 @@ app.use(
 
 app.use(express.static('./public'));
 app.use('/api/users', UserRoutes);
-app.use('/api/products', SecurityHandler.checkIfAuthenticated, ProductRoutes);
+app.use('/api/products', /* SecurityHandler.checkIfAuthenticated, */ ProductRoutes);
 app.use(
   '/api/establishments',
   SecurityHandler.checkIfAuthenticated,
@@ -54,7 +52,7 @@ sequelize
   .then(() => {
     console.log('Database connection has been established successfully.');
     http.createServer(app).listen(Config.port, () => {
-      console.log(welcomeMsg);
+      console.log(`Server running on port ${Config.port}`);
     });
   })
   .catch((err) => {
