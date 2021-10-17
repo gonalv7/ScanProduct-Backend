@@ -33,6 +33,16 @@ class product extends Sequelize.Model {
         barcode: {
           type: DataTypes.TEXT,
           allowNull: false
+        },
+        createdAt: {
+          allowNull: true,
+          type: DataTypes.DATE,
+          defaultValue: Sequelize.Sequelize.fn('now')
+        },
+        updatedAt: {
+          allowNull: true,
+          type: DataTypes.DATE,
+          defaultValue: Sequelize.Sequelize.fn('now')
         }
       },
       {

@@ -22,12 +22,12 @@ class user extends Sequelize.Model {
           allowNull: true
         },
         createdAt: {
-          allowNull: false,
+          allowNull: true,
           type: DataTypes.DATE,
           defaultValue: sequelize.literal('NOW()')
         },
         updatedAt: {
-          allowNull: false,
+          allowNull: true,
           type: DataTypes.DATE,
           defaultValue: sequelize.literal('NOW()')
         }

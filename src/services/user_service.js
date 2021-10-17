@@ -7,6 +7,7 @@ const getUserByUId = async (uid) => {
 
     return user;
   } catch (error) {
+    console.log(error.message);
     throw new Error(error);
   }
 };
@@ -17,6 +18,7 @@ exports.isUserTokenValid = async (uid, tokenToCheck) => {
 
     return tokenToCheck == token;
   } catch (error) {
+    console.log(error.message);
     throw new Error(error);
   }
 };
@@ -29,6 +31,7 @@ exports.clearUserToken = async (uid) => {
 
     return user;
   } catch (error) {
+    console.log(error.message);
     throw new Error(error);
   }
 };
@@ -53,6 +56,7 @@ exports.generateUserToken = async (uid, email) => {
 
     return token;
   } catch (error) {
+    console.log(error.message);
     throw new Error(error);
   }
 };

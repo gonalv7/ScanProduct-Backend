@@ -32,7 +32,7 @@ app.use(
 
 app.use(express.static('./public'));
 app.use('/api/users', UserRoutes);
-app.use('/api/products', /* SecurityHandler.checkIfAuthenticated, */ ProductRoutes);
+app.use('/api/products', SecurityHandler.checkIfAuthenticated, ProductRoutes);
 app.use(
   '/api/establishments',
   SecurityHandler.checkIfAuthenticated,

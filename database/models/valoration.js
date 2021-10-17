@@ -58,9 +58,14 @@ class valoration extends Sequelize.Model {
             key: 'id'
           }
         },
-        created_at: {
+        createdAt: {
           type: DataTypes.DATE,
           allowNull: true,
+          defaultValue: Sequelize.Sequelize.fn('now')
+        },
+        updatedAt: {
+          allowNull: true,
+          type: DataTypes.DATE,
           defaultValue: Sequelize.Sequelize.fn('now')
         }
       },

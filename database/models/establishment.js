@@ -19,14 +19,14 @@ class establishment extends Sequelize.Model {
           allowNull: false
         },
         createdAt: {
-          allowNull: false,
+          allowNull: true,
           type: DataTypes.DATE,
-          defaultValue: sequelize.literal('NOW()')
+          defaultValue: Sequelize.Sequelize.fn('now')
         },
         updatedAt: {
-          allowNull: false,
+          allowNull: true,
           type: DataTypes.DATE,
-          defaultValue: sequelize.literal('NOW()')
+          defaultValue: Sequelize.Sequelize.fn('now')
         }
       },
       {
