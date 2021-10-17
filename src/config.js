@@ -21,7 +21,7 @@ assert(API_KEY, 'API_KEY configuration is required.');
 assert(API_SECRET, 'API_SECRET configuration is required.');
 
 module.exports = {
-  port: PORT,
+  port: PORT || 3000,
   db: {
     database_url: DATABASE_URL
   },
