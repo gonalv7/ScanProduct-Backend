@@ -5,12 +5,12 @@ module.exports = {
     await queryInterface.createTable('establishment', {
       id: {
         autoIncrement: true,
-        type: DataTypes.BIGINT,
+        type: Sequelize.BIGINT,
         allowNull: false,
         primaryKey: true
       },
       name: {
-        type: DataTypes.TEXT,
+        type: Sequelize.TEXT,
         allowNull: false
       },
       createdAt: {
