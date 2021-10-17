@@ -20,6 +20,16 @@ class user extends Sequelize.Model {
         email: {
           type: DataTypes.TEXT,
           allowNull: true
+        },
+        createdAt: {
+          allowNull: false,
+          type: DataTypes.DATE,
+          defaultValue: sequelize.literal('NOW()')
+        },
+        updatedAt: {
+          allowNull: false,
+          type: DataTypes.DATE,
+          defaultValue: sequelize.literal('NOW()')
         }
       },
       {
