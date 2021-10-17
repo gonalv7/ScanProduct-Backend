@@ -17,6 +17,16 @@ class establishment extends Sequelize.Model {
         name: {
           type: DataTypes.TEXT,
           allowNull: false
+        },
+        createdAt: {
+          allowNull: false,
+          type: DataTypes.DATE,
+          defaultValue: sequelize.literal('NOW()')
+        },
+        updatedAt: {
+          allowNull: false,
+          type: DataTypes.DATE,
+          defaultValue: sequelize.literal('NOW()')
         }
       },
       {

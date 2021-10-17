@@ -2,12 +2,12 @@ const Establishment = require('../../database/models').establishment;
 
 exports.createEstablishment = async (establishmentData) => {
   try {
-    const result = await Establishment.findOrCreate({
+    const [establishment, created] = await Establishment.findOrCreate({
       where: { name: establishmentData.name },
       defaults: establishmentData
     });
 
-    return result[0];
+    return establishment;
   } catch (error) {
     throw new Error(error);
   }
