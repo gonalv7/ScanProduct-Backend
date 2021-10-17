@@ -5,28 +5,28 @@ module.exports = {
     await queryInterface.createTable('product', {
       id: {
         autoIncrement: true,
-        type: DataTypes.BIGINT,
+        type: Sequelize.BIGINT,
         allowNull: false,
         primaryKey: true
       },
       name: {
-        type: DataTypes.TEXT,
+        type: Sequelize.TEXT,
         allowNull: false
       },
       main_photo: {
-        type: DataTypes.TEXT,
+        type: Sequelize.TEXT,
         allowNull: false
       },
       second_photo: {
-        type: DataTypes.TEXT,
+        type: Sequelize.TEXT,
         allowNull: false
       },
       third_photo: {
-        type: DataTypes.TEXT,
+        type: Sequelize.TEXT,
         allowNull: false
       },
       barcode: {
-        type: DataTypes.TEXT,
+        type: Sequelize.TEXT,
         allowNull: false
       },
       createdAt: {
