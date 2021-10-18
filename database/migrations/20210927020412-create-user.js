@@ -10,11 +10,11 @@ module.exports = {
       token: {
         type: Sequelize.TEXT
       },
-      createdAt: {
+      created_at: {
         allowNull: true,
         type: Sequelize.DATE
       },
-      updatedAt: {
+      updated_at: {
         allowNull: true,
         type: Sequelize.DATE
       }

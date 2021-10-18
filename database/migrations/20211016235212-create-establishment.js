@@ -13,11 +13,11 @@ module.exports = {
         type: Sequelize.TEXT,
         allowNull: false
       },
-      createdAt: {
+      created_at: {
         allowNull: true,
         type: Sequelize.DATE
       },
-      updatedAt: {
+      updated_at: {
         allowNull: true,
         type: Sequelize.DATE
       }

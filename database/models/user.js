@@ -21,12 +21,12 @@ class user extends Sequelize.Model {
           type: DataTypes.TEXT,
           allowNull: true
         },
-        createdAt: {
+        created_at: {
           allowNull: true,
           type: DataTypes.DATE,
           defaultValue: sequelize.literal('NOW()')
         },
-        updatedAt: {
+        updated_at: {
           allowNull: true,
           type: DataTypes.DATE,
           defaultValue: sequelize.literal('NOW()')

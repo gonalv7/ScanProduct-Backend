@@ -34,12 +34,12 @@ class product extends Sequelize.Model {
           type: DataTypes.TEXT,
           allowNull: false
         },
-        createdAt: {
+        created_at: {
           allowNull: true,
           type: DataTypes.DATE,
           defaultValue: Sequelize.Sequelize.fn('now')
         },
-        updatedAt: {
+        updated_at: {
           allowNull: true,
           type: DataTypes.DATE,
           defaultValue: Sequelize.Sequelize.fn('now')
