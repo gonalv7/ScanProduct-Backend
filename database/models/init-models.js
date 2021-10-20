@@ -1,8 +1,8 @@
 const DataTypes = require('sequelize').DataTypes;
-const _establishment = require('./establishment');
-const _product = require('./product');
-const _user = require('./user');
-const _valoration = require('./valoration');
+const _establishment = require('./database1/establishment');
+const _product = require('./database1/product');
+const _user = require('./database1/user');
+const _valoration = require('./database1/valoration');
 
 function initModels(sequelize) {
   const establishment = _establishment(sequelize, DataTypes);
