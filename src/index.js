@@ -1,5 +1,6 @@
 const http = require('http');
-const sequelize = require('../database/models/index').sequelize;
+const database1 = require('../database/models/index').database1;
+const database2 = require('../database/models/index').database2;
 const express = require('express');
 let app = express();
 const bodyParser = require('body-parser');
@@ -47,14 +48,19 @@ app.use(
 FirebaseHandler.initialize();
 FileStorageHandler.initialize();
 
-sequelize
-  .authenticate()
-  .then(() => {
-    console.log('Database connection has been established successfully.');
+const initialize = async () => {
+  try {
+    await database1.authenticate();
+    console.log('Database1 connection has been established successfully.');
+    await database2.authenticate();
+    console.log('Database2 connection has been established successfully.');
+
     http.createServer(app).listen(Config.port, () => {
       console.log(`Server running on port ${Config.port}`);
     });
-  })
-  .catch((err) => {
-    console.error('Unable to connect to the database:', err);
-  });
+  } catch (error) {
+    console.log('Initialization error:', error);
+  }
+};
+
+initialize();
