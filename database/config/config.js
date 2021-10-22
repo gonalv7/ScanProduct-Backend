@@ -2,18 +2,11 @@ require('dotenv').config();
 
 module.exports = {
   development: {
+    use_env_variable: 'DATABASE_URL',
     dialectOptions: {
       ssl: {
         require: true,
         rejectUnauthorized: false
-      }
-    },
-    databases: {
-      database1: {
-        use_env_variable: 'DATABASE_URL'
-      },
-      database2: {
-        use_env_variable: 'SECOND_DATABASE_URL'
       }
     }
   },

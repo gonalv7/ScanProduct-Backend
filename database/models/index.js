@@ -6,37 +6,41 @@ const Sequelize = require('sequelize');
 const basename = path.basename(__filename);
 const env = process.env.NODE_ENV || 'development';
 const config = require(__dirname + '/../config/config.js')[env];
-const databases = {};
+const db = {};
 
-//Extract database names into an array
-const databaseNames = Object.keys(config.databases);
-
-//Loop over the array and create a new Sequelize instance for every database from config.js
-for (const databaseName of databaseNames) {
-  const databaseUrlKey = config.databases[databaseName].use_env_variable;
-  databases[databaseName] = new Sequelize(process.env[databaseUrlKey], config);
-
-  fs.readdirSync(`${__dirname}/${databaseName}`)
-    .filter((file) => {
-      return (
-        file.indexOf('.') !== 0 && file !== basename && file.slice(-3) === '.js'
-      );
-    })
-    .forEach((file) => {
-      const model = require(path.join(`${__dirname}/${databaseName}`, file))(
-        databases[databaseName],
-        Sequelize.DataTypes
-      );
-      databases[model.name] = model;
-    });
-
-  Object.keys(databases).forEach((modelName) => {
-    if (databases[modelName].associate) {
-      databases[modelName].associate(databases);
-    }
-  });
+let sequelize;
+if (config.use_env_variable) {
+  sequelize = new Sequelize(process.env[config.use_env_variable], config);
+} else {
+  sequelize = new Sequelize(
+    config.database,
+    config.username,
+    config.password,
+    config
+  );
 }
 
-databases.Sequelize = Sequelize;
+fs.readdirSync(__dirname)
+  .filter((file) => {
+    return (
+      file.indexOf('.') !== 0 && file !== basename && file.slice(-3) === '.js'
+    );
+  })
+  .forEach((file) => {
+    const model = require(path.join(__dirname, file))(
+      sequelize,
+      Sequelize.DataTypes
+    );
+    db[model.name] = model;
+  });
 
-module.exports = databases;
+Object.keys(db).forEach((modelName) => {
+  if (db[modelName].associate) {
+    db[modelName].associate(db);
+  }
+});
+
+db.sequelize = sequelize;
+db.Sequelize = Sequelize;
+
+module.exports = db;
