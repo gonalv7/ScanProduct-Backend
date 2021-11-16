@@ -1,10 +1,10 @@
 const Sequelize = require('sequelize');
 
 module.exports = (sequelize, DataTypes) => {
-  return product.init(sequelize, DataTypes);
+  return Product.init(sequelize, DataTypes);
 };
 
-class product extends Sequelize.Model {
+class Product extends Sequelize.Model {
   static init(sequelize, DataTypes) {
     super.init(
       {
@@ -33,6 +33,16 @@ class product extends Sequelize.Model {
         barcode: {
           type: DataTypes.TEXT,
           allowNull: false
+        },
+        created_at: {
+          allowNull: true,
+          type: DataTypes.DATE,
+          defaultValue: Sequelize.Sequelize.fn('now')
+        },
+        updated_at: {
+          allowNull: true,
+          type: DataTypes.DATE,
+          defaultValue: Sequelize.Sequelize.fn('now')
         }
       },
       {
@@ -49,6 +59,6 @@ class product extends Sequelize.Model {
         ]
       }
     );
-    return product;
+    return Product;
   }
 }

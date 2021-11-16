@@ -1,10 +1,10 @@
 const Sequelize = require('sequelize');
 
 module.exports = (sequelize, DataTypes) => {
-  return valoration.init(sequelize, DataTypes);
+  return Valoration.init(sequelize, DataTypes);
 };
 
-class valoration extends Sequelize.Model {
+class Valoration extends Sequelize.Model {
   static init(sequelize, DataTypes) {
     super.init(
       {
@@ -43,7 +43,6 @@ class valoration extends Sequelize.Model {
           allowNull: true
         },
         product_id: {
-          autoIncrement: true,
           type: DataTypes.BIGINT,
           allowNull: false,
           references: {
@@ -52,7 +51,6 @@ class valoration extends Sequelize.Model {
           }
         },
         establishment_id: {
-          autoIncrement: true,
           type: DataTypes.BIGINT,
           allowNull: false,
           references: {
@@ -63,6 +61,11 @@ class valoration extends Sequelize.Model {
         created_at: {
           type: DataTypes.DATE,
           allowNull: true,
+          defaultValue: Sequelize.Sequelize.fn('now')
+        },
+        updated_at: {
+          allowNull: true,
+          type: DataTypes.DATE,
           defaultValue: Sequelize.Sequelize.fn('now')
         }
       },
@@ -80,6 +83,6 @@ class valoration extends Sequelize.Model {
         ]
       }
     );
-    return valoration;
+    return Valoration;
   }
 }

@@ -1,10 +1,10 @@
 const Sequelize = require('sequelize');
 
 module.exports = (sequelize, DataTypes) => {
-  return establishment.init(sequelize, DataTypes);
+  return Establishment.init(sequelize, DataTypes);
 };
 
-class establishment extends Sequelize.Model {
+class Establishment extends Sequelize.Model {
   static init(sequelize, DataTypes) {
     super.init(
       {
@@ -17,6 +17,16 @@ class establishment extends Sequelize.Model {
         name: {
           type: DataTypes.TEXT,
           allowNull: false
+        },
+        created_at: {
+          allowNull: true,
+          type: DataTypes.DATE,
+          defaultValue: Sequelize.Sequelize.fn('now')
+        },
+        updated_at: {
+          allowNull: true,
+          type: DataTypes.DATE,
+          defaultValue: Sequelize.Sequelize.fn('now')
         }
       },
       {
@@ -26,6 +36,6 @@ class establishment extends Sequelize.Model {
         timestamps: false
       }
     );
-    return establishment;
+    return Establishment;
   }
 }

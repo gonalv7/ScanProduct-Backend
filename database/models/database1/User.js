@@ -1,10 +1,10 @@
 const Sequelize = require('sequelize');
 
 module.exports = (sequelize, DataTypes) => {
-  return user.init(sequelize, DataTypes);
+  return User.init(sequelize, DataTypes);
 };
 
-class user extends Sequelize.Model {
+class User extends Sequelize.Model {
   static init(sequelize, DataTypes) {
     super.init(
       {
@@ -16,6 +16,20 @@ class user extends Sequelize.Model {
         token: {
           type: DataTypes.TEXT,
           allowNull: true
+        },
+        email: {
+          type: DataTypes.TEXT,
+          allowNull: true
+        },
+        created_at: {
+          allowNull: true,
+          type: DataTypes.DATE,
+          defaultValue: sequelize.literal('NOW()')
+        },
+        updated_at: {
+          allowNull: true,
+          type: DataTypes.DATE,
+          defaultValue: sequelize.literal('NOW()')
         }
       },
       {
@@ -32,6 +46,6 @@ class user extends Sequelize.Model {
         ]
       }
     );
-    return user;
+    return User;
   }
 }
