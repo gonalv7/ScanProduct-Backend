@@ -17,6 +17,26 @@ module.exports = {
       }
     }
   },
+  database1: {
+    dialectOptions: {
+      ssl: {
+        require: true,
+        rejectUnauthorized: false
+      }
+    },
+    dialect: 'postgres',
+    use_env_variable: 'DATABASE_URL'
+  },
+  database2: {
+    dialectOptions: {
+      ssl: {
+        require: true,
+        rejectUnauthorized: false
+      }
+    },
+    dialect: 'postgres',
+    use_env_variable: 'HEROKU_POSTGRESQL_PINK_URL'
+  },
   test: {
     url: process.env.DATABASE_URL,
     dialect: 'postgres'

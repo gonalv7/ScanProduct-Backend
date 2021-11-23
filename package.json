@@ -18,7 +18,15 @@
   },
   "scripts": {
     "start": "nodemon src/index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "sequelize:db1:status": "sequelize --options-path ./.sequelize-database1 --env database1 db:migrate:status",
+    "sequelize:db1:migrate": "sequelize --options-path ./.sequelize-database1 --env database1 db:migrate",
+    "sequelize:db1:migrate:undo": "sequelize --options-path ./.sequelize-database1 --env database1 db:migrate:undo",
+    "sequelize:db1:seed:all": "sequelize --options-path ./.sequelize-database1 --env database1 db:seed:all",
+    "sequelize:db2:status": "sequelize --options-path ./.sequelize-database2 --env database2 db:migrate:status",
+    "sequelize:db2:migrate": "sequelize --options-path ./.sequelize-database2 --env database2 db:migrate",
+    "sequelize:db2:migrate:undo": "sequelize --options-path ./.sequelize-database2 --env database2 db:migrate:undo",
+    "sequelize:db2:seed:all": "sequelize --options-path ./.sequelize-database2 --env database2 db:seed:all"
   },
   "repository": {
     "type": "git",
