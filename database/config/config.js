@@ -13,7 +13,7 @@ module.exports = {
         use_env_variable: 'DATABASE_URL'
       },
       database2: {
-        use_env_variable: 'SECOND_DATABASE_URL'
+        use_env_variable: 'HEROKU_POSTGRESQL_PINK_URL'
       }
     }
   },
@@ -33,7 +33,7 @@ module.exports = {
         use_env_variable: 'DATABASE_URL'
       },
       database2: {
-        use_env_variable: 'SECOND_DATABASE_URL'
+        use_env_variable: 'HEROKU_POSTGRESQL_PINK_URL'
       }
     }
   }
