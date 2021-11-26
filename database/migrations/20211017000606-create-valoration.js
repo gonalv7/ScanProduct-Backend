@@ -37,12 +37,12 @@ module.exports = {
         type: Sequelize.TEXT,
         allowNull: true
       },
-      product_id: {
-        type: Sequelize.BIGINT,
+      product_barcode: {
+        type: Sequelize.TEXT,
         allowNull: false,
         references: {
           model: 'product',
-          key: 'id'
+          key: 'barcode'
         }
       },
       establishment_id: {

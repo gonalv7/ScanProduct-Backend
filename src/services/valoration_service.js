@@ -1,4 +1,5 @@
 const Database = require('../../database/models').database1;
+const Database2 = require('../../database/models').database2;
 const DatabaseRoutingService = require('../services/database_routing_service');
 
 exports.createValoration = async (valorationData) => {

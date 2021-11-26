@@ -3,11 +3,15 @@
 module.exports = {
   up: async (queryInterface, Sequelize) => {
     await queryInterface.createTable('product', {
+      barcode: {
+        type: Sequelize.TEXT,
+        allowNull: false,
+        primaryKey: true
+      },
       id: {
         autoIncrement: true,
         type: Sequelize.BIGINT,
-        allowNull: false,
-        primaryKey: true
+        allowNull: false
       },
       name: {
         type: Sequelize.TEXT,
@@ -22,10 +26,6 @@ module.exports = {
         allowNull: false
       },
       third_photo: {
-        type: Sequelize.TEXT,
-        allowNull: false
-      },
-      barcode: {
         type: Sequelize.TEXT,
         allowNull: false
       },

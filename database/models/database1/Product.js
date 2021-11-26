@@ -8,11 +8,15 @@ class Product extends Sequelize.Model {
   static init(sequelize, DataTypes) {
     super.init(
       {
+        barcode: {
+          type: DataTypes.TEXT,
+          allowNull: false,
+          primaryKey: true
+        },
         id: {
           autoIncrement: true,
           type: DataTypes.BIGINT,
-          allowNull: false,
-          primaryKey: true
+          allowNull: false
         },
         name: {
           type: DataTypes.TEXT,
@@ -27,10 +31,6 @@ class Product extends Sequelize.Model {
           allowNull: false
         },
         third_photo: {
-          type: DataTypes.TEXT,
-          allowNull: false
-        },
-        barcode: {
           type: DataTypes.TEXT,
           allowNull: false
         },

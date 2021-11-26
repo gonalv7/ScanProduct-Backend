@@ -42,12 +42,12 @@ class Valoration extends Sequelize.Model {
           type: DataTypes.TEXT,
           allowNull: true
         },
-        product_id: {
-          type: DataTypes.BIGINT,
+        product_barcode: {
+          type: DataTypes.TEXT,
           allowNull: false,
           references: {
             model: 'product',
-            key: 'id'
+            key: 'barcode'
           }
         },
         establishment_id: {
