@@ -10,7 +10,7 @@ module.exports = {
     },
     databases: {
       database1: {
-        use_env_variable: 'DATABASE_URL'
+        use_env_variable: 'DATABASE1_URL'
       },
       database2: {
         use_env_variable: 'HEROKU_POSTGRESQL_PINK_URL'
@@ -25,7 +25,7 @@ module.exports = {
       }
     },
     dialect: 'postgres',
-    use_env_variable: 'DATABASE_URL'
+    use_env_variable: 'DATABASE1_URL'
   },
   database2: {
     dialectOptions: {
@@ -38,7 +38,7 @@ module.exports = {
     use_env_variable: 'HEROKU_POSTGRESQL_PINK_URL'
   },
   test: {
-    url: process.env.DATABASE_URL,
+    url: process.env.DATABASE1_URL,
     dialect: 'postgres'
   },
   production: {
@@ -50,7 +50,7 @@ module.exports = {
     },
     databases: {
       database1: {
-        use_env_variable: 'DATABASE_URL'
+        use_env_variable: 'DATABASE1_URL'
       },
       database2: {
         use_env_variable: 'HEROKU_POSTGRESQL_PINK_URL'

@@ -1,0 +1,50 @@
+# fly.toml file generated for scan-product-dev on 2022-09-03T14:06:26-03:00
+
+app = "scan-product-dev"
+kill_signal = "SIGINT"
+kill_timeout = 5
+processes = []
+
+[build]
+  builder = "heroku/buildpacks:20"
+
+[env]
+  PORT = "8080"
+  NODE_ENV="development"
+  DATABASE1_URL="postgres://wtxuylaiwtdlym:b9f86cb70f884291fd9b3b625f8e275c80c2e66f4a6ab2cdf02238682c192710@ec2-34-193-232-231.compute-1.amazonaws.com:5432/d4qeeuo65e3l9r"
+  HEROKU_POSTGRESQL_PINK_URL="postgres://qewnnnvyskkmdl:753b0237ebce1df119bf2574630506a0937d0d87c44b9104ea9444a86d2b69a6@ec2-54-146-82-179.compute-1.amazonaws.com:5432/dftdrnvbkq4dt5"
+  CLOUDINARY_CLOUD_NAME="dtmywpwiw"
+  CLOUDINARY_API_KEY="424894895973496"
+  CLOUDINARY_API_SECRET="YKlQuq4KH36j0Y-zm_pY4X3qwwY"
+  FIREBASE_CREDENTIAL_PATH="./scanproduct-9565f-firebase-adminsdk-mcph5-51586f5914.json"
+
+
+[experimental]
+  allowed_public_ports = []
+  auto_rollback = true
+
+[[services]]
+  http_checks = []
+  internal_port = 8080
+  processes = ["app"]
+  protocol = "tcp"
+  script_checks = []
+  [services.concurrency]
+    hard_limit = 25
+    soft_limit = 20
+    type = "connections"
+
+  [[services.ports]]
+    force_https = true
+    handlers = ["http"]
+    port = 80
+
+  [[services.ports]]
+    handlers = ["tls", "http"]
+    port = 443
+
+  [[services.tcp_checks]]
+    grace_period = "1s"
+    interval = "15s"
+    restart_limit = 0
+    timeout = "2s"

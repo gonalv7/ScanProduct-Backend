@@ -10,7 +10,7 @@ const {
   CLOUDINARY_CLOUD_NAME,
   CLOUDINARY_API_KEY,
   CLOUDINARY_API_SECRET,
-  DATABASE_URL,
+  DATABASE1_URL,
   FIREBASE_CREDENTIAL_PATH
 } = process.env;
 
@@ -23,7 +23,7 @@ assert(CLOUDINARY_API_SECRET, 'CLOUDINARY_API_SECRET configuration is required.'
 module.exports = {
   port: PORT || 3000,
   db: {
-    database_url: DATABASE_URL
+    DATABASE1_URL: DATABASE1_URL
   },
   security: {
     firebase_credential_path: FIREBASE_CREDENTIAL_PATH
