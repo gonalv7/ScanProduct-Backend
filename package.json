@@ -30,16 +30,6 @@
     "sequelize:db2:migrate:undo:all": "sequelize --options-path ./.sequelize-database2 --env database2 db:migrate:undo:all",
     "sequelize:db2:seed:all": "sequelize --options-path ./.sequelize-database2 --env database2 db:seed:all"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://gitlab.com/leanunes16/scanproduct-backend.git"
-  },
-  "author": "galvarino",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://gitlab.com/leanunes16/scanproduct-backend/issues"
-  },
-  "homepage": "https://gitlab.com/leanunes16/scanproduct-backend#readme",
   "devDependencies": {
     "@types/sequelize": "^4.28.10",
     "nodemon": "^2.0.14",
