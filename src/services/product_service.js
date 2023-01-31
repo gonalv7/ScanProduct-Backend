@@ -1,7 +1,5 @@
 const FileStorage = require('../file_storage_handler');
-const DatabaseRoutingService = require('../services/database_routing_service');
 const Database = require('../../database/models').database1;
-const Database2 = require('../../database/models').database2;
 
 exports.createProduct = async (productData) => {
   const { barcode } = productData;
@@ -30,14 +28,7 @@ exports.createProduct = async (productData) => {
       );
       productData.third_photo = thirdImageUpload.secure_url;
 
-      const isFirstDatabaseAvailable =
-        await DatabaseRoutingService.isFirstDatabaseAvailable();
-
-      if (isFirstDatabaseAvailable) {
-        product = await Database.Product.create(productData);
-      } else {
-        product = await Database2.Product.create(productData);
-      }
+      product = await Database.Product.create(productData);
     }
 
     return product;
@@ -52,12 +43,6 @@ const getProductByBarcode = async (barcode) => {
     let product = await Database.Product.findOne({
       where: { barcode: barcode }
     });
-
-    if (!product) {
-      product = await Database2.Product.findOne({
-        where: { barcode: barcode }
-      });
-    }
 
     return product;
   } catch (error) {

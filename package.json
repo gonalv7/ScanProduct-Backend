@@ -14,7 +14,8 @@
     "pg-hstore": "^2.3.4",
     "rand-token": "^1.0.1",
     "sequelize": "^6.6.5",
-    "sequelize-auto": "^0.8.4"
+    "sequelize-auto": "^0.8.4",
+    "sequelize-parse-url": "^1.0.3"
   },
   "scripts": {
     "start": "nodemon src/index.js",
