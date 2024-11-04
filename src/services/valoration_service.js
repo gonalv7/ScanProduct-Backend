@@ -6,7 +6,7 @@ exports.createValoration = async (valorationData) => {
 
     return valoration;
   } catch (error) {
-    console.log(error.message);
+    console.error(error.message);
     throw new Error(error);
   }
 };

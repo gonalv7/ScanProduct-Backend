@@ -33,7 +33,7 @@ exports.createProduct = async (productData) => {
 
     return product;
   } catch (error) {
-    console.log(error.message);
+    console.error(error.message);
     throw new Error(error);
   }
 };
@@ -46,7 +46,7 @@ const getProductByBarcode = async (barcode) => {
 
     return product;
   } catch (error) {
-    console.log(error.message);
+    console.error(error.message);
     throw new Error(error);
   }
 };
