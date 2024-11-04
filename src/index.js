@@ -7,6 +7,7 @@ const cors = require('cors');
 
 const Config = require('./config');
 const SecurityHandler = require('./security_handler');
+const LogHandler = require('./log_handler');
 const FirebaseHandler = require('./firebase_handler');
 const FileStorageHandler = require('./file_storage_handler');
 const UserRoutes = require('./routes/user_routes');
@@ -33,14 +34,21 @@ app.use(
 
 app.use(express.static('./public'));
 app.use('/api/users', UserRoutes);
-app.use('/api/products', SecurityHandler.checkIfAuthenticated, ProductRoutes);
+app.use(
+  '/api/products',
+  LogHandler.logAction,
+  SecurityHandler.checkIfAuthenticated,
+  ProductRoutes
+);
 app.use(
   '/api/establishments',
+  LogHandler.logAction,
   SecurityHandler.checkIfAuthenticated,
   EstablishmentRoutes
 );
 app.use(
   '/api/valorations',
+  LogHandler.logAction,
   SecurityHandler.checkIfAuthenticated,
   ValorationRoutes
 );
@@ -52,13 +60,13 @@ FileStorageHandler.initialize();
 const initialize = async () => {
   try {
     await database1.authenticate();
-    console.log('Database1 connection has been established successfully.');
+    console.log('Database connection has been established successfully.');
 
     http.createServer(app).listen(Config.port, () => {
       console.log(`Server running on port ${Config.port}`);
     });
   } catch (error) {
-    console.log('Initialization error:', error);
+    console.error('Initialization error:', error);
   }
 };
 

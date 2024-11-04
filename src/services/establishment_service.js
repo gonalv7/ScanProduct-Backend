@@ -14,7 +14,7 @@ exports.createEstablishment = async (establishmentData) => {
 
     return establishment;
   } catch (error) {
-    console.log(error.message);
+    console.error(error.message);
     throw new Error(error);
   }
 };
@@ -27,7 +27,7 @@ exports.getEstablishmentByName = async (name) => {
 
     return establishment;
   } catch (error) {
-    console.log(error.message);
+    console.error(error.message);
     throw new Error(error);
   }
 };

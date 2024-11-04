@@ -7,7 +7,18 @@ const getUserByUId = async (uid) => {
 
     return user;
   } catch (error) {
-    console.log(error.message);
+    console.error(error.message);
+    throw new Error(error);
+  }
+};
+
+exports.getUserEmailByUId = async (uid) => {
+  try {
+    const { email } = await getUserByUId(uid);
+
+    return email;
+  } catch (error) {
+    console.error(error.message);
     throw new Error(error);
   }
 };
@@ -18,7 +29,7 @@ exports.isUserTokenValid = async (uid, tokenToCheck) => {
 
     return tokenToCheck == token;
   } catch (error) {
-    console.log(error.message);
+    console.error(error.message);
     throw new Error(error);
   }
 };
@@ -28,10 +39,11 @@ exports.clearUserToken = async (uid) => {
     const user = await getUserByUId(uid);
     user.token = '';
     await user.save();
+    console.info(`--> Token cleared for user ${user.email}`);
 
     return user;
   } catch (error) {
-    console.log(error.message);
+    console.error(error.message);
     throw new Error(error);
   }
 };
@@ -52,11 +64,14 @@ exports.generateUserToken = async (uid, email) => {
     if (!created) {
       user.token = token;
       await user.save();
+      console.info(`--> Token generated for user ${email}`);
+    } else {
+      console.info(`--> Token found for user ${email}`);
     }
 
     return token;
   } catch (error) {
-    console.log(error.message);
+    console.error(error.message);
     throw new Error(error);
   }
 };
