@@ -10,22 +10,15 @@ exports.createProduct = async (productData) => {
     if (!product) {
       const { main_photo, second_photo, third_photo } = productData;
 
-      const firstImageUpload = await FileStorage.uploadBase64Image(
-        main_photo,
-        `${barcode}_front`
-      );
+      const [firstImageUpload, secondImageUpload, thirdImageUpload] =
+        await Promise.all([
+          FileStorage.uploadBase64Image(main_photo, `${barcode}_front`),
+          FileStorage.uploadBase64Image(second_photo, `${barcode}_ingr`),
+          FileStorage.uploadBase64Image(third_photo, `${barcode}_table`)
+        ]);
+
       productData.main_photo = firstImageUpload.secure_url;
-
-      const secondImageUpload = await FileStorage.uploadBase64Image(
-        second_photo,
-        `${barcode}_ingr`
-      );
       productData.second_photo = secondImageUpload.secure_url;
-
-      const thirdImageUpload = await FileStorage.uploadBase64Image(
-        third_photo,
-        `${barcode}_table`
-      );
       productData.third_photo = thirdImageUpload.secure_url;
 
       product = await Database.Product.create(productData);
