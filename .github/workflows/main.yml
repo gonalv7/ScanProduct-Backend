@@ -1,8 +1,9 @@
 name: Fly Deploy
-# on: [push]
 on:
     push:
-      branches: [ develop ]
+      branches: 
+        - develop
+        - main
 env:
   FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
 jobs:
@@ -10,6 +11,13 @@ jobs:
       name: Deploy app
       runs-on: ubuntu-latest
       steps:
-        - uses: actions/checkout@v2
+        - uses: actions/checkout@v4
         - uses: superfly/flyctl-actions/setup-flyctl@master
-        - run: flyctl deploy --remote-only
+        - run: |
+            if [ "${{ github.ref }}" == "refs/heads/develop" ]; then
+              flyctl deploy -a scan-product-dev --remote-only
+            elif [ "${{ github.ref }}" == "refs/heads/main" ]; then
+              flyctl deploy -a scan-product-prod --remote-only
+            fi
+          env:
+            FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
