@@ -4,26 +4,37 @@
   "description": "scanproduct-backend",
   "main": "index.js",
   "dependencies": {
-    "body-parser": "^1.19.0",
-    "cloudinary": "^1.21.0",
-    "dotenv": "^8.2.0",
+    "body-parser": "^1.15.2",
+    "cloudinary": "^1.27.0",
+    "cors": "^2.8.5",
+    "dotenv": "^8.6.0",
     "express": "^4.17.1",
-    "firebase-admin": "^8.10.0",
-    "pg": "^7.12.1",
-    "rand-token": "^1.0.1"
+    "firebase-admin": "^8.13.0",
+    "pg": "^8.7.1",
+    "pg-hstore": "^2.3.4",
+    "rand-token": "^1.0.1",
+    "sequelize": "^6.6.5",
+    "sequelize-auto": "^0.8.4",
+    "sequelize-parse-url": "^1.0.3"
   },
   "scripts": {
-    "start": "node src/index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "db-proxy": "flyctl proxy 5432 -a scan-product-dev-db",
+    "start": "nodemon src/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "sequelize:db1:status": "sequelize --options-path ./.sequelize-database1 --env database1 db:migrate:status",
+    "sequelize:db1:migrate": "sequelize --options-path ./.sequelize-database1 --env database1 db:migrate",
+    "sequelize:db1:migrate:undo": "sequelize --options-path ./.sequelize-database1 --env database1 db:migrate:undo",
+    "sequelize:db1:migrate:undo:all": "sequelize --options-path ./.sequelize-database1 --env database1 db:migrate:undo:all",
+    "sequelize:db1:seed:all": "sequelize --options-path ./.sequelize-database1 --env database1 db:seed:all",
+    "sequelize:db2:status": "sequelize --options-path ./.sequelize-database2 --env database2 db:migrate:status",
+    "sequelize:db2:migrate": "sequelize --options-path ./.sequelize-database2 --env database2 db:migrate",
+    "sequelize:db2:migrate:undo": "sequelize --options-path ./.sequelize-database2 --env database2 db:migrate:undo",
+    "sequelize:db2:migrate:undo:all": "sequelize --options-path ./.sequelize-database2 --env database2 db:migrate:undo:all",
+    "sequelize:db2:seed:all": "sequelize --options-path ./.sequelize-database2 --env database2 db:seed:all"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://gitlab.com/leanunes16/scanproduct-backend.git"
-  },
-  "author": "galvarino",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://gitlab.com/leanunes16/scanproduct-backend/issues"
-  },
-  "homepage": "https://gitlab.com/leanunes16/scanproduct-backend#readme"
+  "devDependencies": {
+    "@types/sequelize": "^4.28.10",
+    "nodemon": "^2.0.14",
+    "sequelize-cli": "^6.2.0"
+  }
 }
