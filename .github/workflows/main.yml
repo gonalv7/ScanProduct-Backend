@@ -3,7 +3,7 @@ on:
     push:
       branches: 
         - develop
-        - main
+        - master
 env:
   FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
 jobs:
@@ -16,7 +16,7 @@ jobs:
         - run: |
             if [ "${{ github.ref }}" == "refs/heads/develop" ]; then
               flyctl deploy -a scan-product-dev --remote-only
-            elif [ "${{ github.ref }}" == "refs/heads/main" ]; then
+            elif [ "${{ github.ref }}" == "refs/heads/master" ]; then
               flyctl deploy -a scan-product-prod --remote-only
             fi
           env:
